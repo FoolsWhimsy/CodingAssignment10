@@ -1,13 +1,17 @@
+// Source of truth
 let loot = [];
 
+// Rounds to cents to prevent drift
 function toCents(amount) {
     return Math.round(amount * 100);
 }
 
+// Formats money in 2 decimal places
 function formatMoney(amount) {
     return amount.toFixed(2);
 }
 
+// Error handling message function
 function setMessage(element, text, isError) {
     element.textContent = text;
     element.classList.toggle("error", Boolean(isError));
@@ -17,7 +21,7 @@ function setMessage(element, text, isError) {
 function updateUI() {
     const totalEl = document.getElementById("lootTotal");
     const lootList = document.getElementById("lootList");
-    const emptyLoot = document.getElementById("emptyLoot");
+
 
     // 1. Calculate totals
     let totalCents = 0;
@@ -41,6 +45,7 @@ function updateUI() {
 
 }
 
+// Adding loot gets the name and value as well as running guard conditions using setMessage to deliver input validation.
 function addLoot() {
     const nameInput = document.getElementById("lootName");
     const valueInput = document.getElementById("lootValue");
@@ -71,6 +76,7 @@ function addLoot() {
         return;
     }
 
+    // Converts using toCents and pushing the value as a dollar instead of cents
     const valueCents = toCents(value);
     loot.push({name: name, value: valueCents/100});
 
@@ -83,6 +89,7 @@ function addLoot() {
     updateUI();
 }
 
+// Events
 function handleLootEnter(event) {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -95,3 +102,6 @@ document.getElementById("lootName").addEventListener("keydown", handleLootEnter)
 document.getElementById("lootValue").addEventListener("keydown", handleLootEnter);
 
 updateUI();
+
+// Before an item is added, the array is holding nothing, then after it's added it holds both the name and value.
+// The interface updates immediately after the item is added due to addLoot() triggering updateUI() at the end.
