@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="Richard Hsu" name="author">
+    <!-- Javascript Link -->
+    <script src="js/script.js" defer></script>
+    <!-- CSS Link -->
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    <title>Dungeon Loot Splitter</title>
+</head>
+<body>
+<main>
+    <!-- Creates the Add Loot Section -->
+    <section class="panel add-loot">
+        <h2>Add Loot</h2>
+        <div class="field">
+            <label for="lootName">Loot Name</label>
+            <input type="text" id="lootName" name="lootName" placeholder="Goblin Dagger">
+        </div>
+        <div class="field">
+            <label for="lootValue">Loot Value</label>
+            <input type="number" id="lootValue" name="lootValue" placeholder="5.5">
+        </div>
+        <button type="button" class="btn" id="addLoot">Add Loot</button>
+        <p class="message" id="lootMessage" role="status"></p>
+    </section>
+
+    <!-- Creates the Loot List Section -->
+    <section class="panel loot-list-panel">
+        <h2 id="list-title">Loot List</h2>
+
+        <ul class="loot-list" id="lootList"></ul>
+        <div class="total-row" id="lootListTotal">
+            <span>Total Loot:</span>
+            <span>$<strong id="lootTotal">0.00</strong></span>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>
